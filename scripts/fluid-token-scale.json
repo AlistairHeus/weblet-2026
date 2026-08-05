@@ -1,0 +1,42 @@
+{
+  "viewport": {
+    "min": 375,
+    "max": 1440
+  },
+  "spacing": {
+    "0": { "min": 0, "max": 0 },
+    "1": { "min": 4, "max": 5 },
+    "2": { "min": 8, "max": 10 },
+    "3": { "min": 12, "max": 15 },
+    "4": { "min": 16, "max": 20 },
+    "6": { "min": 24, "max": 30 },
+    "8": { "min": 32, "max": 40 },
+    "12": { "min": 48, "max": 60 },
+    "16": { "min": 64, "max": 80 }
+  },
+  "text": {
+    "xs": { "min": 12, "max": 13 },
+    "sm": { "min": 14, "max": 15 },
+    "base": { "min": 16, "max": 18 },
+    "lg": { "min": 18, "max": 21 },
+    "xl": { "min": 20, "max": 24 },
+    "2xl": { "min": 24, "max": 30 },
+    "3xl": { "min": 30, "max": 38 }
+  },
+  "leading": {
+    "tight": 1.15,
+    "normal": 1.5,
+    "relaxed": 1.7
+  },
+  "tracking": {
+    "tight": "-0.015em",
+    "normal": "0em",
+    "wide": "0.02em"
+  },
+  "fontWeight": {
+    "normal": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700
+  }
+}
