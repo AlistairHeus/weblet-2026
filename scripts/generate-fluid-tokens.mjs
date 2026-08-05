@@ -1,0 +1,127 @@
+/**
+ * Generates Utopia-style fluid clamp() tokens for Tailwind v4.
+ *
+ * Source of truth: ./fluid-token-scale.json
+ * Output: ../src/styles/tokens.css
+ *
+ * Do not hand-edit the generated CSS. Re-run this script after changing the scale.
+ */
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const scalePath = join(__dirname, "fluid-token-scale.json");
+const outputPath = join(__dirname, "..", "src", "styles", "tokens.css");
+
+/**
+ * @typedef {{ min: number, max: number }} SizeRange
+ * @typedef {{
+ *   viewport: { min: number, max: number },
+ *   spacing: Record<string, SizeRange>,
+ *   text: Record<string, SizeRange>,
+ *   leading: Record<string, number>,
+ *   tracking: Record<string, string>,
+ *   fontWeight: Record<string, number>,
+ * }} FluidTokenScale
+ */
+
+/**
+ * Formats a number for CSS, trimming floating noise.
+ * @param {number} value
+ * @param {number} [digits]
+ */
+const formatNumber = (value, digits = 4) => {
+  const rounded = Number(value.toFixed(digits));
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+};
+
+/**
+ * Builds a Utopia-style clamp() from px sizes across a viewport range.
+ * @param {number} minPx
+ * @param {number} maxPx
+ * @param {number} minViewport
+ * @param {number} maxViewport
+ */
+const toFluidClamp = (minPx, maxPx, minViewport, maxViewport) => {
+  if (minPx === maxPx) {
+    return `${formatNumber(minPx / 16)}rem`;
+  }
+
+  const slope = (maxPx - minPx) / (maxViewport - minViewport);
+  const interceptPx = minPx - slope * minViewport;
+  const preferred = `${formatNumber(interceptPx / 16)}rem + ${formatNumber(slope * 100, 3)}vw`;
+  const minRem = `${formatNumber(Math.min(minPx, maxPx) / 16)}rem`;
+  const maxRem = `${formatNumber(Math.max(minPx, maxPx) / 16)}rem`;
+
+  return `clamp(${minRem}, ${preferred}, ${maxRem})`;
+};
+
+/**
+ * @param {string} name
+ * @param {string} value
+ * @param {number} [pad]
+ */
+const themeLine = (name, value, pad = 0) =>
+  `${" ".repeat(pad)}--${name}: ${value};`;
+
+/** @type {FluidTokenScale} */
+const scale = JSON.parse(readFileSync(scalePath, "utf8"));
+const { viewport } = scale;
+
+const spacingLines = Object.entries(scale.spacing).map(([step, range]) =>
+  themeLine(
+    `spacing-${step}`,
+    toFluidClamp(range.min, range.max, viewport.min, viewport.max),
+    2,
+  ),
+);
+
+const textLines = Object.entries(scale.text).map(([step, range]) =>
+  themeLine(
+    `text-${step}`,
+    toFluidClamp(range.min, range.max, viewport.min, viewport.max),
+    2,
+  ),
+);
+
+const leadingLines = Object.entries(scale.leading).map(([step, value]) =>
+  themeLine(`leading-${step}`, String(value), 2),
+);
+
+const trackingLines = Object.entries(scale.tracking).map(([step, value]) =>
+  themeLine(`tracking-${step}`, value, 2),
+);
+
+const fontWeightLines = Object.entries(scale.fontWeight).map(([step, value]) =>
+  themeLine(`font-weight-${step}`, String(value), 2),
+);
+
+const css = `/*
+ * GENERATED FILE — do not hand-edit.
+ *
+ * Source: scripts/fluid-token-scale.json
+ * Regenerate: pnpm tokens:generate
+ *
+ * Fluid values use clamp() across ${viewport.min}px -> ${viewport.max}px viewports.
+ */
+
+@theme {
+  /* Replace Tailwind's dynamic spacing multiplier with an explicit fluid scale. */
+  --spacing: initial;
+${spacingLines.join("\n")}
+
+  /* Replace default type sizes with a fluid type scale. */
+  --text-*: initial;
+${textLines.join("\n")}
+
+  /* Unitless ratios / em tracking scale with font-size automatically. */
+${leadingLines.join("\n")}
+${trackingLines.join("\n")}
+${fontWeightLines.join("\n")}
+}
+`;
+
+writeFileSync(outputPath, css, "utf8");
+console.log(`Wrote ${outputPath}`);
