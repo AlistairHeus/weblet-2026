@@ -1,0 +1,27 @@
+---
+/**
+ * Semantic heading with a closed fluid type scale.
+ *
+ * Level controls the HTML tag. Size controls visual scale so display
+ * headings can stay large without abusing heading rank.
+ */
+import { cx } from '@/lib/cx';
+import {
+	headingSizeClass,
+	type HeadingSize,
+} from '@/lib/component-variants';
+
+interface Props {
+	/** Semantic heading level. @default 2 */
+	level?: 1 | 2 | 3 | 4;
+	/** Visual size from the fluid type scale. @default "lg" */
+	size?: HeadingSize;
+}
+
+const { level = 2, size = 'lg' }: Props = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
+---
+
+<Tag class={cx(headingSizeClass[size])}>
+	<slot />
+</Tag>

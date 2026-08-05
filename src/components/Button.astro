@@ -1,0 +1,85 @@
+---
+/**
+ * Closed button / link control. Tone and density go through props only.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@/lib/cx';
+import {
+	buttonSizeClass,
+	buttonVariantClass,
+	focusRingClass,
+	type ButtonSize,
+	type ButtonVariant,
+} from '@/lib/component-variants';
+
+type ButtonAttributes = HTMLAttributes<'button'>;
+type AnchorAttributes = HTMLAttributes<'a'>;
+
+interface Props {
+	/** Visual tone. @default "primary" */
+	variant?: ButtonVariant;
+	/** Density step. @default "md" */
+	size?: ButtonSize;
+	/** When set, renders an anchor instead of a button. */
+	href?: string;
+	/** Native button type when rendering a button. @default "button" */
+	type?: ButtonAttributes['type'];
+	target?: AnchorAttributes['target'];
+	rel?: AnchorAttributes['rel'];
+	download?: AnchorAttributes['download'];
+	id?: string;
+	disabled?: boolean;
+	'aria-label'?: string;
+	'aria-disabled'?: boolean | 'true' | 'false';
+}
+
+const {
+	variant = 'primary',
+	size = 'md',
+	href,
+	type = 'button',
+	target,
+	rel,
+	download,
+	id,
+	disabled,
+	'aria-label': ariaLabel,
+	'aria-disabled': ariaDisabled,
+}: Props = Astro.props;
+
+const classes = cx(
+	'inline-flex items-center justify-center rounded-md font-medium transition-colors',
+	focusRingClass,
+	buttonVariantClass[variant],
+	buttonSizeClass[size],
+	disabled && 'pointer-events-none opacity-50',
+);
+---
+
+{
+	href ? (
+		<a
+			class={classes}
+			href={href}
+			target={target}
+			rel={rel}
+			download={download}
+			id={id}
+			aria-label={ariaLabel}
+			aria-disabled={ariaDisabled}
+		>
+			<slot />
+		</a>
+	) : (
+		<button
+			class={classes}
+			type={type}
+			id={id}
+			disabled={disabled}
+			aria-label={ariaLabel}
+			aria-disabled={ariaDisabled}
+		>
+			<slot />
+		</button>
+	)
+}

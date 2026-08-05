@@ -9,7 +9,7 @@ Astro template for non-SPA designer websites — portfolios, business sites, and
 - Tailwind CSS v4
 - pnpm
 
-No React runtime. Upcoming: a small Astro component kit and lint/CI gates that reject off-system values.
+No React runtime. Upcoming: lint/CI gates that reject off-system values.
 
 ## Design system
 
@@ -18,8 +18,12 @@ No React runtime. Upcoming: a small Astro component kit and lint/CI gates that r
 | Color / radius theme | [`src/styles/global.css`](src/styles/global.css) |
 | Fluid spacing / type scale | [`src/styles/tokens.css`](src/styles/tokens.css) (generated) |
 | Scale source of truth | [`scripts/fluid-token-scale.json`](scripts/fluid-token-scale.json) |
+| Component kit | [`src/components/`](src/components/) |
+| Variant maps | [`src/lib/component-variants.ts`](src/lib/component-variants.ts) |
 
-Spacing and type tokens use `clamp()` across **375px → 3840px** (phone → native 4K width). Utilities like `p-4` and `text-lg` scale continuously — no breakpoint prefixes. Prefer full-bleed layouts with fluid gutters (`px-4`, `px-8`, …) over cookie-cutter `max-w-*` shells.
+### Fluid tokens
+
+Spacing and type tokens use `clamp()` across **375px → 3840px** (phone → native 4K width). Utilities like `p-4` and `text-lg` scale continuously — no breakpoint prefixes. Prefer full-bleed layouts with fluid gutters (`Gutter` / `Section`, or `px-4` / `px-8`) over cookie-cutter `max-w-*` shells.
 
 Do not hand-edit `tokens.css`.
 
@@ -32,7 +36,19 @@ The spacing scale is closed (`--spacing: initial`). Only the steps defined in th
 
 Above 3840px CSS width, values plateau at their max. (OS display scaling means many “4K” setups are closer to 2560 CSS px and still sit on the slope.)
 
-Reusable UI should be Astro components under `src/components/`.
+### Component kit
+
+Reuse these before inventing markup:
+
+| Component | Role |
+| --- | --- |
+| `Gutter` | Full-bleed horizontal padding |
+| `Section` | Gutter + vertical rhythm |
+| `Heading` | Semantic heading + closed type size |
+| `Button` | Button or link with `variant` / `size` |
+| `TextLink` | Inline text link |
+
+Tone and density go through props (`variant`, `size`, `gutter`). Do not open-code spacing/type stacks on kit components.
 
 ## Requirements
 
