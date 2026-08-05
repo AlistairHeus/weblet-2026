@@ -6,9 +6,19 @@ Astro-based design-system starter focused on fluid design tokens, accessible com
 
 - [Astro](https://astro.build/) 7
 - TypeScript 6
+- Tailwind CSS v4
+- [shadcn/ui](https://ui.shadcn.com/) (`base-lyra`, preset `b3lCJ10Cm`)
+- React 19 (for shadcn components)
 - pnpm
 
-Upcoming: Tailwind CSS v4, shadcn/ui, fluid token scale, and lint/CI gates that reject off-system values.
+Upcoming: fluid token scale and lint/CI gates that reject off-system values.
+
+## Design system
+
+- Theme CSS: [`src/styles/global.css`](src/styles/global.css)
+- shadcn config: [`components.json`](components.json)
+- Inspect with `pnpm dlx shadcn@latest info`
+- Add components with `pnpm dlx shadcn@latest add <component>`
 
 ## Requirements
 
