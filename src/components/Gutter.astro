@@ -1,0 +1,23 @@
+---
+/**
+ * Full-bleed horizontal gutter. Use instead of max-width content shells.
+ */
+import { cx } from '@/lib/cx';
+import {
+	gutterSizeClass,
+	type GutterSize,
+} from '@/lib/component-variants';
+
+interface Props {
+	/** Fluid horizontal padding step. @default "md" */
+	size?: GutterSize;
+	/** Element to render. @default "div" */
+	as?: 'div' | 'section' | 'header' | 'footer' | 'main' | 'nav' | 'aside';
+}
+
+const { size = 'md', as: Tag = 'div' }: Props = Astro.props;
+---
+
+<Tag class={cx(gutterSizeClass[size])}>
+	<slot />
+</Tag>

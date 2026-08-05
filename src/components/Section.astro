@@ -1,0 +1,28 @@
+---
+/**
+ * Full-bleed section with fluid vertical rhythm and horizontal gutters.
+ */
+import { cx } from '@/lib/cx';
+import {
+	gutterSizeClass,
+	sectionSizeClass,
+	type GutterSize,
+	type SectionSize,
+} from '@/lib/component-variants';
+
+interface Props {
+	/** Vertical padding step. @default "md" */
+	size?: SectionSize;
+	/** Horizontal gutter step. @default "md" */
+	gutter?: GutterSize;
+	/** Element to render. @default "section" */
+	as?: 'section' | 'div' | 'header' | 'footer' | 'main' | 'aside';
+}
+
+const { size = 'md', gutter = 'md', as: Tag = 'section' }: Props =
+	Astro.props;
+---
+
+<Tag class={cx(sectionSizeClass[size], gutterSizeClass[gutter])}>
+	<slot />
+</Tag>

@@ -1,0 +1,32 @@
+---
+/**
+ * Inline text link with closed focus and underline treatment.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@/lib/cx';
+import { textLinkClass } from '@/lib/component-variants';
+
+type AnchorAttributes = HTMLAttributes<'a'>;
+
+interface Props {
+	/** Destination URL. */
+	href: string;
+	target?: AnchorAttributes['target'];
+	rel?: AnchorAttributes['rel'];
+	id?: string;
+	'aria-label'?: string;
+}
+
+const { href, target, rel, id, 'aria-label': ariaLabel }: Props = Astro.props;
+---
+
+<a
+	class={cx(textLinkClass)}
+	href={href}
+	target={target}
+	rel={rel}
+	id={id}
+	aria-label={ariaLabel}
+>
+	<slot />
+</a>
