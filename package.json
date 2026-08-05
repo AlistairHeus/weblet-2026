@@ -2,6 +2,18 @@
   "name": "weblet-2026",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "Astro design-system starter with fluid tokens, shadcn, and agent-safe constraints",
+  "license": "MIT",
+  "author": "AlistairHeus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlistairHeus/weblet-2026.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AlistairHeus/weblet-2026/issues"
+  },
+  "homepage": "https://github.com/AlistairHeus/weblet-2026#readme",
   "engines": {
     "node": ">=22.12.0"
   },
