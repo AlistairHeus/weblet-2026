@@ -19,7 +19,9 @@ No React runtime. Upcoming: a small Astro component kit and lint/CI gates that r
 | Fluid spacing / type scale | [`src/styles/tokens.css`](src/styles/tokens.css) (generated) |
 | Scale source of truth | [`scripts/fluid-token-scale.json`](scripts/fluid-token-scale.json) |
 
-Spacing and type tokens use `clamp()` across 375px → 1440px, so utilities like `p-4` and `text-lg` are already responsive. Do not hand-edit `tokens.css`.
+Spacing and type tokens use `clamp()` across **375px → 3840px** (phone → native 4K width). Utilities like `p-4` and `text-lg` scale continuously — no breakpoint prefixes. Prefer full-bleed layouts with fluid gutters (`px-4`, `px-8`, …) over cookie-cutter `max-w-*` shells.
+
+Do not hand-edit `tokens.css`.
 
 ```sh
 # After changing scripts/fluid-token-scale.json
@@ -27,6 +29,8 @@ pnpm tokens:generate
 ```
 
 The spacing scale is closed (`--spacing: initial`). Only the steps defined in the scale JSON are valid — no default Tailwind 0.25rem ladder.
+
+Above 3840px CSS width, values plateau at their max. (OS display scaling means many “4K” setups are closer to 2560 CSS px and still sit on the slope.)
 
 Reusable UI should be Astro components under `src/components/`.
 

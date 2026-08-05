@@ -4,31 +4,31 @@
  * Source: scripts/fluid-token-scale.json
  * Regenerate: pnpm tokens:generate
  *
- * Fluid values use clamp() across 375px -> 1440px viewports.
+ * Fluid values use clamp() across 375px -> 3840px viewports.
  */
 
 @theme {
   /* Replace Tailwind's dynamic spacing multiplier with an explicit fluid scale. */
   --spacing: initial;
   --spacing-0: 0rem;
-  --spacing-1: clamp(0.25rem, 0.228rem + 0.094vw, 0.3125rem);
-  --spacing-2: clamp(0.5rem, 0.456rem + 0.188vw, 0.625rem);
-  --spacing-3: clamp(0.75rem, 0.684rem + 0.282vw, 0.9375rem);
-  --spacing-4: clamp(1rem, 0.912rem + 0.376vw, 1.25rem);
-  --spacing-6: clamp(1.5rem, 1.368rem + 0.563vw, 1.875rem);
-  --spacing-8: clamp(2rem, 1.8239rem + 0.751vw, 2.5rem);
-  --spacing-12: clamp(3rem, 2.7359rem + 1.127vw, 3.75rem);
-  --spacing-16: clamp(4rem, 3.6479rem + 1.502vw, 5rem);
+  --spacing-1: clamp(0.25rem, 0.2297rem + 0.087vw, 0.4375rem);
+  --spacing-2: clamp(0.5rem, 0.4594rem + 0.173vw, 0.875rem);
+  --spacing-3: clamp(0.75rem, 0.6824rem + 0.289vw, 1.375rem);
+  --spacing-4: clamp(1rem, 0.9053rem + 0.404vw, 1.875rem);
+  --spacing-6: clamp(1.5rem, 1.3647rem + 0.577vw, 2.75rem);
+  --spacing-8: clamp(2rem, 1.8106rem + 0.808vw, 3.75rem);
+  --spacing-12: clamp(3rem, 2.7159rem + 1.212vw, 5.625rem);
+  --spacing-16: clamp(4rem, 3.6212rem + 1.616vw, 7.5rem);
 
   /* Replace default type sizes with a fluid type scale. */
   --text-*: initial;
-  --text-xs: clamp(0.75rem, 0.728rem + 0.094vw, 0.8125rem);
-  --text-sm: clamp(0.875rem, 0.853rem + 0.094vw, 0.9375rem);
-  --text-base: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
-  --text-lg: clamp(1.125rem, 1.059rem + 0.282vw, 1.3125rem);
-  --text-xl: clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.368rem + 0.563vw, 1.875rem);
-  --text-3xl: clamp(1.875rem, 1.6989rem + 0.751vw, 2.375rem);
+  --text-xs: clamp(0.75rem, 0.7297rem + 0.087vw, 0.9375rem);
+  --text-sm: clamp(0.875rem, 0.8479rem + 0.115vw, 1.125rem);
+  --text-base: clamp(1rem, 0.9594rem + 0.173vw, 1.375rem);
+  --text-lg: clamp(1.125rem, 1.0574rem + 0.289vw, 1.75rem);
+  --text-xl: clamp(1.25rem, 1.1553rem + 0.404vw, 2.125rem);
+  --text-2xl: clamp(1.5rem, 1.3647rem + 0.577vw, 2.75rem);
+  --text-3xl: clamp(1.875rem, 1.6991rem + 0.75vw, 3.5rem);
 
   /* Unitless ratios / em tracking scale with font-size automatically. */
   --leading-tight: 1.15;
