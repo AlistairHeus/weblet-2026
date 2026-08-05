@@ -9,7 +9,7 @@ Astro template for non-SPA designer websites — portfolios, business sites, and
 - Tailwind CSS v4
 - pnpm
 
-No React runtime. Upcoming: lint/CI gates that reject off-system values.
+No React runtime. ESLint rejects arbitrary Tailwind values and unknown class names.
 
 ## Design system
 
@@ -66,6 +66,7 @@ pnpm dev
 | --- | --- |
 | `pnpm dev` | Start the local development server |
 | `pnpm check` | Typecheck with `astro check` |
+| `pnpm lint` | ESLint (Tailwind token gates + Astro) |
 | `pnpm tokens:generate` | Regenerate fluid tokens from the scale JSON |
 | `pnpm build` | Build for production |
 | `pnpm preview` | Preview the production build |
