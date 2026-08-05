@@ -1,24 +1,19 @@
 # weblet-2026
 
-Astro-based design-system starter focused on fluid design tokens, accessible components, and agent-safe constraints.
+Astro template for non-SPA designer websites — portfolios, business sites, and interactive experiences. HTML-first, with optional islands later for motion or WebGL.
 
 ## Stack
 
 - [Astro](https://astro.build/) 7
 - TypeScript 6
 - Tailwind CSS v4
-- [shadcn/ui](https://ui.shadcn.com/) (`base-lyra`, preset `b3lCJ10Cm`)
-- React 19 (for shadcn components)
 - pnpm
 
-Upcoming: fluid token scale and lint/CI gates that reject off-system values.
+No React runtime. Upcoming: fluid token scale, a small Astro component kit, and lint/CI gates that reject off-system values.
 
 ## Design system
 
-- Theme CSS: [`src/styles/global.css`](src/styles/global.css)
-- shadcn config: [`components.json`](components.json)
-- Inspect with `pnpm dlx shadcn@latest info`
-- Add components with `pnpm dlx shadcn@latest add <component>`
+Theme tokens live in [`src/styles/global.css`](src/styles/global.css). Reusable UI should be Astro components under `src/components/`.
 
 ## Requirements
 
