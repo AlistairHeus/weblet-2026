@@ -18,6 +18,7 @@ No React runtime. ESLint rejects arbitrary Tailwind values and unknown class nam
 | Color / radius theme | [`src/styles/global.css`](src/styles/global.css) |
 | Fluid spacing / type scale | [`src/styles/tokens.css`](src/styles/tokens.css) (generated) |
 | Scale source of truth | [`scripts/fluid-token-scale.json`](scripts/fluid-token-scale.json) |
+| Semantic utilities | [`src/styles/utilities.css`](src/styles/utilities.css) |
 | Component kit | [`src/components/`](src/components/) |
 | Variant maps | [`src/lib/component-variants.ts`](src/lib/component-variants.ts) |
 
@@ -49,6 +50,20 @@ Reuse these before inventing markup:
 | `TextLink` | Inline text link |
 
 Tone and density go through props (`variant`, `size`, `gutter`). Do not open-code spacing/type stacks on kit components.
+
+### Semantic utilities
+
+When you need a class directly (outside a kit component), use one semantic utility instead of a stack:
+
+| Utility | Replaces |
+| --- | --- |
+| `gutter-x-md` | `px-8` |
+| `section-y-lg` | `py-16` |
+| `heading-xl` | `text-3xl font-bold leading-tight tracking-tight` |
+| `btn btn-primary btn-md focus-ring` | button structure + tone + density + focus |
+| `text-link` | inline link underline/focus treatment |
+
+Defined in [`src/styles/utilities.css`](src/styles/utilities.css) via Tailwind v4 `@utility`.
 
 ### End-to-end checks
 
