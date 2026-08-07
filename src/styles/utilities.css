@@ -1,0 +1,89 @@
+/*
+ * Semantic utility bundles for the design system.
+ *
+ * Prefer these over ad-hoc stacks (e.g. heading-xl instead of
+ * text-3xl font-bold leading-tight tracking-tight).
+ * Values come from the fluid theme in tokens.css.
+ */
+
+/* Full-bleed horizontal gutters */
+@utility gutter-x-sm {
+  @apply px-4;
+}
+
+@utility gutter-x-md {
+  @apply px-8;
+}
+
+@utility gutter-x-lg {
+  @apply px-16;
+}
+
+/* Vertical section rhythm */
+@utility section-y-sm {
+  @apply py-8;
+}
+
+@utility section-y-md {
+  @apply py-12;
+}
+
+@utility section-y-lg {
+  @apply py-16;
+}
+
+/* Display headings (visual size, independent of h1–h4) */
+@utility heading-sm {
+  @apply text-lg font-semibold leading-tight tracking-tight;
+}
+
+@utility heading-md {
+  @apply text-xl font-semibold leading-tight tracking-tight;
+}
+
+@utility heading-lg {
+  @apply text-2xl font-bold leading-tight tracking-tight;
+}
+
+@utility heading-xl {
+  @apply text-3xl font-bold leading-tight tracking-tight;
+}
+
+/* Shared focus ring for interactive controls */
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Button base + tone + density */
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-md font-medium transition-colors;
+}
+
+@utility btn-primary {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring;
+}
+
+@utility btn-secondary {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring;
+}
+
+@utility btn-ghost {
+  @apply bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring;
+}
+
+@utility btn-sm {
+  @apply h-8 gap-1 px-3 text-sm;
+}
+
+@utility btn-md {
+  @apply h-9 gap-2 px-4 text-sm;
+}
+
+@utility btn-lg {
+  @apply h-10 gap-2 px-6 text-base;
+}
+
+/* Inline text link */
+@utility text-link {
+  @apply font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+}

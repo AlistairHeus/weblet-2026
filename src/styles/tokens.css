@@ -15,8 +15,11 @@
   --spacing-2: clamp(0.5rem, 0.4594rem + 0.173vw, 0.875rem);
   --spacing-3: clamp(0.75rem, 0.6824rem + 0.289vw, 1.375rem);
   --spacing-4: clamp(1rem, 0.9053rem + 0.404vw, 1.875rem);
+  --spacing-5: clamp(1.25rem, 1.1418rem + 0.462vw, 2.25rem);
   --spacing-6: clamp(1.5rem, 1.3647rem + 0.577vw, 2.75rem);
   --spacing-8: clamp(2rem, 1.8106rem + 0.808vw, 3.75rem);
+  --spacing-9: clamp(2.25rem, 2.1147rem + 0.577vw, 3.5rem);
+  --spacing-10: clamp(2.5rem, 2.3377rem + 0.693vw, 4rem);
   --spacing-12: clamp(3rem, 2.7159rem + 1.212vw, 5.625rem);
   --spacing-16: clamp(4rem, 3.6212rem + 1.616vw, 7.5rem);
 
