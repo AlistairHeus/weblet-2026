@@ -22,6 +22,21 @@
   --spacing-10: clamp(2.5rem, 2.3377rem + 0.693vw, 4rem);
   --spacing-12: clamp(3rem, 2.7159rem + 1.212vw, 5.625rem);
   --spacing-16: clamp(4rem, 3.6212rem + 1.616vw, 7.5rem);
+  --spacing-20: clamp(5rem, 4.5942rem + 1.732vw, 8.75rem);
+  --spacing-24: clamp(6rem, 5.4318rem + 2.424vw, 11.25rem);
+  --spacing-32: clamp(8rem, 7.1342rem + 3.694vw, 16rem);
+  --spacing-40: clamp(10rem, 8.9177rem + 4.618vw, 20rem);
+  --spacing-44: clamp(11rem, 9.7554rem + 5.31vw, 22.5rem);
+  --spacing-48: clamp(12rem, 10.5931rem + 6.003vw, 25rem);
+  --spacing-64: clamp(16rem, 14.2684rem + 7.388vw, 32rem);
+  --spacing-72: clamp(18rem, 16.1602rem + 7.85vw, 35rem);
+  --spacing-80: clamp(20rem, 17.8355rem + 9.235vw, 40rem);
+
+  /* Page-margin gutters (separate from spacing — large spacing steps are for media). */
+  --gutter-sm: clamp(1rem, 0.7835rem + 0.924vw, 3rem);
+  --gutter-md: clamp(1.25rem, -0.2381rem + 6.349vw, 15rem);
+  --gutter-lg: clamp(1.5rem, -0.2316rem + 7.388vw, 17.5rem);
+  --gutter-xl: clamp(1.75rem, -0.2251rem + 8.427vw, 20rem);
 
   /* Replace default type sizes with a fluid type scale. */
   --text-*: initial;
@@ -32,6 +47,8 @@
   --text-xl: clamp(1.25rem, 1.1553rem + 0.404vw, 2.125rem);
   --text-2xl: clamp(1.5rem, 1.3647rem + 0.577vw, 2.75rem);
   --text-3xl: clamp(1.875rem, 1.6991rem + 0.75vw, 3.5rem);
+  --text-4xl: clamp(2.25rem, 2.0065rem + 1.039vw, 4.5rem);
+  --text-5xl: clamp(3rem, 2.6212rem + 1.616vw, 6.5rem);
 
   /* Unitless ratios / em tracking scale with font-size automatically. */
   --leading-tight: 1.15;

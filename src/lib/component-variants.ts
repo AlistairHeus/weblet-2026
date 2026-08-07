@@ -10,6 +10,7 @@ export const gutterSizeClass = {
 	sm: 'gutter-x-sm',
 	md: 'gutter-x-md',
 	lg: 'gutter-x-lg',
+	xl: 'gutter-x-xl',
 } as const;
 
 /** Vertical section rhythm paired with gutters. */
@@ -25,6 +26,8 @@ export const headingSizeClass = {
 	md: 'heading-md',
 	lg: 'heading-lg',
 	xl: 'heading-xl',
+	'2xl': 'heading-2xl',
+	display: 'heading-display',
 } as const;
 
 /** Button visual tones. */
@@ -39,6 +42,7 @@ export const buttonSizeClass = {
 	sm: 'btn-sm',
 	md: 'btn-md',
 	lg: 'btn-lg',
+	icon: 'btn-icon',
 } as const;
 
 /** Shared button structural styles. */
