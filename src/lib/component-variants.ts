@@ -21,17 +21,6 @@ export const sectionSizeClass = {
 	lg: 'section-y-lg',
 } as const;
 
-/** Closed gap steps — prefer over numeric `gap-8`. */
-export const gapSizeClass = {
-	xs: 'gap-xs',
-	sm: 'gap-sm',
-	md: 'gap-md',
-	lg: 'gap-lg',
-	xl: 'gap-xl',
-	'2xl': 'gap-2xl',
-	'3xl': 'gap-3xl',
-} as const;
-
 /** Display heading sizes (independent of semantic heading level). */
 export const headingSizeClass = {
 	sm: 'heading-sm',
@@ -80,9 +69,6 @@ export type GutterSize = keyof typeof gutterSizeClass;
 
 /** Section size prop values. */
 export type SectionSize = keyof typeof sectionSizeClass;
-
-/** Gap size prop values. */
-export type GapSize = keyof typeof gapSizeClass;
 
 /** Heading size prop values. */
 export type HeadingSize = keyof typeof headingSizeClass;

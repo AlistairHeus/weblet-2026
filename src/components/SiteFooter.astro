@@ -3,7 +3,6 @@
  * Dark portfolio footer with social pills, page list, and newsletter field.
  */
 import Gutter from '@/components/Gutter.astro';
-import Stack from '@/components/Stack.astro';
 import ArrowUpRight from '@/components/icons/ArrowUpRight.astro';
 
 const socialLinks = ['Instagram', 'Behance', 'Twitter', 'Dribbble'] as const;
@@ -19,7 +18,7 @@ const pageColumns = [
 <footer class="bg-foreground text-primary-foreground">
 	<Gutter size="md">
 		<div class="flex flex-col section-y-lg gap-3xl">
-			<Stack size="lg">
+			<div class="flex flex-col gap-lg">
 				<p class="text-2xl font-semibold tracking-tight">kartik.</p>
 				<p class="measure-md text-lg leading-relaxed text-pretty text-soft">
 					A stunning digital designer portfolio website template for you.
@@ -36,10 +35,10 @@ const pageColumns = [
 						))
 					}
 				</div>
-			</Stack>
+			</div>
 
 			<div class="flex flex-wrap items-start justify-between gap-xl">
-				<Stack size="lg">
+				<div class="flex flex-col gap-lg">
 					<p class="text-lg font-semibold text-muted-foreground">Page List</p>
 					<div class="flex flex-wrap text-base font-medium gap-xl">
 						{
@@ -59,12 +58,9 @@ const pageColumns = [
 							))
 						}
 					</div>
-				</Stack>
+				</div>
 
-				<form
-					class="flex flex-1 flex-col gap-lg"
-					action="#newsletter"
-				>
+				<form class="flex flex-1 flex-col gap-lg" action="#newsletter">
 					<label
 						for="newsletter-email"
 						class="text-lg font-semibold text-muted-foreground"

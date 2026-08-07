@@ -8,7 +8,6 @@ import Heading from '@/components/Heading.astro';
 import Section from '@/components/Section.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
-import Stack from '@/components/Stack.astro';
 import Text from '@/components/Text.astro';
 import TextLink from '@/components/TextLink.astro';
 import ArrowRight from '@/components/icons/ArrowRight.astro';
@@ -54,14 +53,14 @@ const insights = [
 
 	<main>
 		<Section size="lg" gutter="xl" id="hero">
-			<Stack size="2xl">
-				<Stack size="sm">
+			<div class="flex flex-col gap-2xl">
+				<div class="flex flex-col gap-sm">
 					<Text role="eyebrow">Hello! I'm Kartik.</Text>
 					<Heading level={1} size="display">
 						Designing digital product with emphasis on{' '}
 						<span class="text-soft">visual design</span>
 					</Heading>
-				</Stack>
+				</div>
 				<div class="flex flex-wrap items-end justify-between gap-lg">
 					<Button href="#contact" variant="primary" size="lg">
 						Let's Talk
@@ -72,11 +71,11 @@ const insights = [
 						achieve online goals.
 					</Text>
 				</div>
-			</Stack>
+			</div>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="works">
-			<Stack size="xl">
+			<div class="flex flex-col gap-xl">
 				<div class="flex flex-wrap items-center justify-between gap-md">
 					<Heading level={2} size="xl">Selected works</Heading>
 					<Button href="#works" variant="secondary" size="md">
@@ -84,7 +83,7 @@ const insights = [
 						<ArrowRight />
 					</Button>
 				</div>
-				<Stack as="ul" size="xl">
+				<ul class="flex flex-col gap-xl">
 					{
 						works.map((work) => (
 							<li class="flex flex-col gap-md">
@@ -93,10 +92,10 @@ const insights = [
 									aria-hidden="true"
 								/>
 								<div class="flex items-start justify-between gap-sm">
-									<Stack size="xs">
+									<div class="flex flex-col gap-xs">
 										<Text role="title">{work.title}</Text>
 										<Text role="meta">{work.category}</Text>
-									</Stack>
+									</div>
 									<Button
 										href={`#${work.title.toLowerCase()}`}
 										variant="secondary"
@@ -109,21 +108,21 @@ const insights = [
 							</li>
 						))
 					}
-				</Stack>
-			</Stack>
+				</ul>
+			</div>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="awards">
-			<Stack size="xl">
+			<div class="flex flex-col gap-xl">
 				<Heading level={2} size="xl">Awards & Recognition</Heading>
 				<ul class="flex flex-col gap-md">
 					{
 						awards.map((award) => (
 							<li class="flex items-center justify-between border-b border-border pb-md gap-sm">
-								<Stack size="xs">
+								<div class="flex flex-col gap-xs">
 									<Text role="title">{award.title}</Text>
 									<Text role="meta">{award.meta}</Text>
-								</Stack>
+								</div>
 								<a
 									href="#awards"
 									class="btn btn-icon bg-muted text-foreground focus-ring"
@@ -135,11 +134,11 @@ const insights = [
 						))
 					}
 				</ul>
-			</Stack>
+			</div>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="insights">
-			<Stack size="xl">
+			<div class="flex flex-col gap-xl">
 				<div class="flex flex-wrap items-center justify-between gap-md">
 					<Heading level={2} size="xl">Insights</Heading>
 					<Button href="#insights" variant="secondary" size="md">
@@ -155,27 +154,27 @@ const insights = [
 									class="h-80 w-full rounded-3xl bg-muted"
 									aria-hidden="true"
 								/>
-								<Stack size="xs">
+								<div class="flex flex-col gap-xs">
 									<Text role="title">{insight.title}</Text>
 									<Text role="body">{insight.excerpt}</Text>
-								</Stack>
+								</div>
 							</li>
 						))
 					}
 				</ul>
-			</Stack>
+			</div>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="contact">
 			<div
 				class="flex flex-col items-center border-t border-border pt-3xl text-center gap-3xl"
 			>
-				<Stack size="md" align="center">
+				<div class="flex flex-col items-center gap-md">
 					<Text role="eyebrow">Have an idea?</Text>
 					<Heading level={2} size="display">
 						Let's rock <span class="text-soft">with me</span>
 					</Heading>
-				</Stack>
+				</div>
 				<div
 					class="flex flex-wrap items-center justify-center text-sm font-medium uppercase tracking-wide gap-xl"
 				>
