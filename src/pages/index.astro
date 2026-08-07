@@ -67,12 +67,10 @@ const insights = [
 						Let's Talk
 						<ArrowRight />
 					</Button>
-					<div class="min-w-64 grow">
-						<Text role="lede">
-							A multidisciplinary designer harnessing the power of design to
-							achieve online goals.
-						</Text>
-					</div>
+					<Text role="lede">
+						A multidisciplinary designer harnessing the power of design to
+						achieve online goals.
+					</Text>
 				</div>
 			</Stack>
 		</Section>
@@ -116,9 +114,9 @@ const insights = [
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="awards">
-			<div class="flex flex-wrap items-start gap-xl">
+			<Stack size="xl">
 				<Heading level={2} size="xl">Awards & Recognition</Heading>
-				<ul class="flex min-w-64 flex-1 flex-col gap-md">
+				<ul class="flex flex-col gap-md">
 					{
 						awards.map((award) => (
 							<li class="flex items-center justify-between border-b border-border pb-md gap-sm">
@@ -137,7 +135,7 @@ const insights = [
 						))
 					}
 				</ul>
-			</div>
+			</Stack>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="insights">
@@ -152,7 +150,7 @@ const insights = [
 				<ul class="flex flex-wrap gap-lg">
 					{
 						insights.map((insight) => (
-							<li class="flex min-w-64 flex-1 flex-col gap-md">
+							<li class="flex flex-1 flex-col gap-md">
 								<div
 									class="h-80 w-full rounded-3xl bg-muted"
 									aria-hidden="true"
