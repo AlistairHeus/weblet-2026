@@ -1,18 +1,15 @@
 ---
 /**
- * Closed vertical or horizontal stack using design-system gap steps.
+ * Flex stack using closed `gap-*` space steps.
  *
- * Prefer this (or `stack-*` utilities) over raw `gap-10` / `gap-16` in pages.
+ * Prefer `gap-md` (or this component) over numeric `gap-8` in pages.
  */
 import { cx } from '@/lib/cx';
-import {
-	stackSizeClass,
-	type StackSize,
-} from '@/lib/component-variants';
+import { gapSizeClass, type GapSize } from '@/lib/component-variants';
 
 interface Props {
-	/** Gap step from the closed stack scale. @default "md" */
-	size?: StackSize;
+	/** Gap step from the closed space scale. @default "md" */
+	size?: GapSize;
 	/** Flex direction. @default "col" */
 	direction?: 'col' | 'row';
 	/** Cross-axis alignment. @default "stretch" */
@@ -45,7 +42,7 @@ const {
 		direction === 'col' ? 'flex-col' : 'flex-row',
 		alignClass[align],
 		wrap && 'flex-wrap',
-		stackSizeClass[size],
+		gapSizeClass[size],
 	)}
 >
 	<slot />

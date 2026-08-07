@@ -5,6 +5,7 @@ import astro from 'eslint-plugin-astro';
 import tailwind from 'eslint-plugin-tailwindcss';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import noRawSpacingClasses from './eslint/no-raw-spacing-classes.mjs';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -68,6 +69,19 @@ export default [
 					message: 'Use design tokens and utilities, not inline styles.',
 				},
 			],
+		},
+	},
+	{
+		files: ['src/pages/**/*.{astro,ts,tsx}', 'src/components/**/*.{astro,ts,tsx}', 'src/layouts/**/*.{astro,ts,tsx}', 'src/lib/**/*.{ts,tsx}'],
+		plugins: {
+			weblet: {
+				rules: {
+					'no-raw-spacing-classes': noRawSpacingClasses,
+				},
+			},
+		},
+		rules: {
+			'weblet/no-raw-spacing-classes': 'error',
 		},
 	},
 ];

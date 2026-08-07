@@ -2,8 +2,8 @@
  * Semantic utility bundles for the design system.
  *
  * Prefer these over ad-hoc stacks (e.g. heading-xl instead of
- * text-3xl font-bold leading-tight tracking-tight; stack-lg instead of gap-8).
- * Values come from the fluid theme in tokens.css.
+ * text-3xl font-bold leading-tight tracking-tight).
+ * Closed space steps (gap-md, py-md) live in space-utilities.css.
  */
 
 /*
@@ -26,46 +26,17 @@
   padding-inline: var(--gutter-xl);
 }
 
-/* Vertical section rhythm */
+/* Vertical section rhythm → closed py steps */
 @utility section-y-sm {
-  @apply py-8;
+  @apply py-lg;
 }
 
 @utility section-y-md {
-  @apply py-12;
+  @apply py-2xl;
 }
 
 @utility section-y-lg {
-  @apply py-16;
-}
-
-/* Closed stack rhythm — prefer over raw gap-* in pages/components */
-@utility stack-xs {
-  @apply gap-2;
-}
-
-@utility stack-sm {
-  @apply gap-4;
-}
-
-@utility stack-md {
-  @apply gap-6;
-}
-
-@utility stack-lg {
-  @apply gap-8;
-}
-
-@utility stack-xl {
-  @apply gap-10;
-}
-
-@utility stack-2xl {
-  @apply gap-12;
-}
-
-@utility stack-3xl {
-  @apply gap-16;
+  @apply py-3xl;
 }
 
 /* Prose measure (line length). Pair with type-* roles, not whole-page shells. */
@@ -152,15 +123,15 @@
 }
 
 @utility btn-sm {
-  @apply h-12 gap-3 px-5 text-base;
+  @apply h-12 gap-xs px-sm text-base;
 }
 
 @utility btn-md {
-  @apply h-12 gap-3 px-5 text-base;
+  @apply h-12 gap-xs px-sm text-base;
 }
 
 @utility btn-lg {
-  @apply h-16 gap-3 px-12 text-lg;
+  @apply h-16 gap-xs px-2xl text-lg;
 }
 
 @utility btn-icon {

@@ -1,8 +1,10 @@
 /**
- * Generates Utopia-style fluid clamp() tokens for Tailwind v4.
+ * Generates Utopia-style fluid clamp() tokens and closed space utilities.
  *
  * Source of truth: ./fluid-token-scale.json
- * Output: ../src/styles/tokens.css
+ * Outputs:
+ *   - ../src/styles/tokens.css
+ *   - ../src/styles/space-utilities.css
  *
  * Do not hand-edit the generated CSS. Re-run this script after changing the scale.
  */
@@ -13,7 +15,14 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const scalePath = join(__dirname, "fluid-token-scale.json");
-const outputPath = join(__dirname, "..", "src", "styles", "tokens.css");
+const tokensPath = join(__dirname, "..", "src", "styles", "tokens.css");
+const spaceUtilitiesPath = join(
+  __dirname,
+  "..",
+  "src",
+  "styles",
+  "space-utilities.css",
+);
 
 /**
  * @typedef {{ min: number, max: number }} SizeRange
@@ -22,12 +31,32 @@ const outputPath = join(__dirname, "..", "src", "styles", "tokens.css");
  *   spacing: Record<string, SizeRange>,
  *   gutter: Record<string, SizeRange>,
  *   measure: Record<string, string>,
+ *   space: Record<string, string>,
  *   text: Record<string, SizeRange>,
  *   leading: Record<string, number>,
  *   tracking: Record<string, string>,
  *   fontWeight: Record<string, number>,
  * }} FluidTokenScale
  */
+
+/** Named space step → CSS property for closed directional utilities. */
+const SPACE_PROPERTIES = [
+  ["gap", "gap"],
+  ["p", "padding"],
+  ["px", "padding-inline"],
+  ["py", "padding-block"],
+  ["pt", "padding-top"],
+  ["pb", "padding-bottom"],
+  ["pl", "padding-left"],
+  ["pr", "padding-right"],
+  ["m", "margin"],
+  ["mx", "margin-inline"],
+  ["my", "margin-block"],
+  ["mt", "margin-top"],
+  ["mb", "margin-bottom"],
+  ["ml", "margin-left"],
+  ["mr", "margin-right"],
+];
 
 /**
  * Formats a number for CSS, trimming floating noise.
@@ -72,6 +101,14 @@ const themeLine = (name, value, pad = 0) =>
 const scale = JSON.parse(readFileSync(scalePath, "utf8"));
 const { viewport } = scale;
 
+for (const [step, spacingKey] of Object.entries(scale.space ?? {})) {
+  if (!(spacingKey in scale.spacing)) {
+    throw new Error(
+      `space.${step} references missing spacing.${spacingKey}`,
+    );
+  }
+}
+
 const spacingLines = Object.entries(scale.spacing).map(([step, range]) =>
   themeLine(
     `spacing-${step}`,
@@ -112,7 +149,7 @@ const fontWeightLines = Object.entries(scale.fontWeight).map(([step, value]) =>
   themeLine(`font-weight-${step}`, String(value), 2),
 );
 
-const css = `/*
+const tokensCss = `/*
  * GENERATED FILE — do not hand-edit.
  *
  * Source: scripts/fluid-token-scale.json
@@ -143,5 +180,29 @@ ${fontWeightLines.join("\n")}
 }
 `;
 
-writeFileSync(outputPath, css, "utf8");
-console.log(`Wrote ${outputPath}`);
+const spaceUtilityBlocks = Object.entries(scale.space ?? {}).flatMap(
+  ([step, spacingKey]) =>
+    SPACE_PROPERTIES.map(
+      ([prefix, property]) => `@utility ${prefix}-${step} {
+  ${property}: var(--spacing-${spacingKey});
+}
+`,
+    ),
+);
+
+const spaceCss = `/*
+ * GENERATED FILE — do not hand-edit.
+ *
+ * Source: scripts/fluid-token-scale.json → space
+ * Regenerate: pnpm tokens:generate
+ *
+ * Closed directional space steps (gap-md, py-md, mx-lg, …).
+ * Prefer these over numeric Tailwind spacing (gap-8, py-16).
+ */
+
+${spaceUtilityBlocks.join("\n")}`;
+
+writeFileSync(tokensPath, tokensCss, "utf8");
+writeFileSync(spaceUtilitiesPath, spaceCss, "utf8");
+console.log(`Wrote ${tokensPath}`);
+console.log(`Wrote ${spaceUtilitiesPath}`);

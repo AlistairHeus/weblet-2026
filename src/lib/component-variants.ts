@@ -1,7 +1,8 @@
 /**
  * Closed visual variant maps for the Astro component kit.
  *
- * Values are semantic `@utility` bundles from `src/styles/utilities.css`.
+ * Values are semantic `@utility` bundles from `src/styles/utilities.css`
+ * and closed space steps from `src/styles/space-utilities.css`.
  * Do not add arbitrary Tailwind values or ad-hoc utility stacks here.
  */
 
@@ -20,15 +21,15 @@ export const sectionSizeClass = {
 	lg: 'section-y-lg',
 } as const;
 
-/** Closed flex/grid stack gaps — prefer over raw `gap-*`. */
-export const stackSizeClass = {
-	xs: 'stack-xs',
-	sm: 'stack-sm',
-	md: 'stack-md',
-	lg: 'stack-lg',
-	xl: 'stack-xl',
-	'2xl': 'stack-2xl',
-	'3xl': 'stack-3xl',
+/** Closed gap steps — prefer over numeric `gap-8`. */
+export const gapSizeClass = {
+	xs: 'gap-xs',
+	sm: 'gap-sm',
+	md: 'gap-md',
+	lg: 'gap-lg',
+	xl: 'gap-xl',
+	'2xl': 'gap-2xl',
+	'3xl': 'gap-3xl',
 } as const;
 
 /** Display heading sizes (independent of semantic heading level). */
@@ -80,8 +81,8 @@ export type GutterSize = keyof typeof gutterSizeClass;
 /** Section size prop values. */
 export type SectionSize = keyof typeof sectionSizeClass;
 
-/** Stack gap prop values. */
-export type StackSize = keyof typeof stackSizeClass;
+/** Gap size prop values. */
+export type GapSize = keyof typeof gapSizeClass;
 
 /** Heading size prop values. */
 export type HeadingSize = keyof typeof headingSizeClass;
