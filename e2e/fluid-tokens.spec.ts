@@ -30,11 +30,11 @@ const toPixels = (value: string): number => {
 const readFluidMetrics = async (
 	page: Page,
 ): Promise<{ paddingLeft: number; headingFontSize: number }> => {
-	const main = page.getByRole('main');
+	const hero = page.locator('#hero');
 	const heading = page.getByRole('heading', { level: 1 });
 
 	const paddingLeft = toPixels(
-		await main.evaluate((element) => getComputedStyle(element).paddingLeft),
+		await hero.evaluate((element) => getComputedStyle(element).paddingLeft),
 	);
 	const headingFontSize = toPixels(
 		await heading.evaluate((element) => getComputedStyle(element).fontSize),

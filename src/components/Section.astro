@@ -17,12 +17,14 @@ interface Props {
 	gutter?: GutterSize;
 	/** Element to render. @default "section" */
 	as?: 'section' | 'div' | 'header' | 'footer' | 'main' | 'aside';
+	/** Optional fragment identifier for in-page navigation. */
+	id?: string;
 }
 
-const { size = 'md', gutter = 'md', as: Tag = 'section' }: Props =
+const { size = 'md', gutter = 'md', as: Tag = 'section', id }: Props =
 	Astro.props;
 ---
 
-<Tag class={cx(sectionSizeClass[size], gutterSizeClass[gutter])}>
+<Tag id={id} class={cx(sectionSizeClass[size], gutterSizeClass[gutter])}>
 	<slot />
 </Tag>

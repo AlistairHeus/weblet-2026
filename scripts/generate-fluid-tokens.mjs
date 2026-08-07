@@ -20,6 +20,7 @@ const outputPath = join(__dirname, "..", "src", "styles", "tokens.css");
  * @typedef {{
  *   viewport: { min: number, max: number },
  *   spacing: Record<string, SizeRange>,
+ *   gutter: Record<string, SizeRange>,
  *   text: Record<string, SizeRange>,
  *   leading: Record<string, number>,
  *   tracking: Record<string, string>,
@@ -78,6 +79,14 @@ const spacingLines = Object.entries(scale.spacing).map(([step, range]) =>
   ),
 );
 
+const gutterLines = Object.entries(scale.gutter ?? {}).map(([step, range]) =>
+  themeLine(
+    `gutter-${step}`,
+    toFluidClamp(range.min, range.max, viewport.min, viewport.max),
+    2,
+  ),
+);
+
 const textLines = Object.entries(scale.text).map(([step, range]) =>
   themeLine(
     `text-${step}`,
@@ -111,6 +120,9 @@ const css = `/*
   /* Replace Tailwind's dynamic spacing multiplier with an explicit fluid scale. */
   --spacing: initial;
 ${spacingLines.join("\n")}
+
+  /* Page-margin gutters (separate from spacing — large spacing steps are for media). */
+${gutterLines.join("\n")}
 
   /* Replace default type sizes with a fluid type scale. */
   --text-*: initial;

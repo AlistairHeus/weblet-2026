@@ -1,0 +1,39 @@
+---
+/**
+ * Portfolio site header with brand mark, talk CTA, and menu control.
+ */
+import Button from '@/components/Button.astro';
+import Gutter from '@/components/Gutter.astro';
+import ArrowRight from '@/components/icons/ArrowRight.astro';
+import Menu from '@/components/icons/Menu.astro';
+---
+
+<header class="w-full">
+	<Gutter size="xl">
+		<nav
+			class="flex items-center justify-between py-6"
+			aria-label="Primary"
+		>
+			<a
+				href="/"
+				class="text-xl font-semibold tracking-tight text-foreground"
+			>
+				kartik.
+			</a>
+			<div class="flex items-center gap-4">
+				<Button href="#contact" variant="secondary" size="sm">
+					Let's Talk
+					<ArrowRight />
+				</Button>
+				<Button
+					href="#menu"
+					variant="secondary"
+					size="icon"
+					aria-label="Open menu"
+				>
+					<Menu />
+				</Button>
+			</div>
+		</nav>
+	</Gutter>
+</header>

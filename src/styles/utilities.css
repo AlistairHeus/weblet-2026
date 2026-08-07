@@ -6,17 +6,24 @@
  * Values come from the fluid theme in tokens.css.
  */
 
-/* Full-bleed horizontal gutters */
+/*
+ * Full-bleed horizontal gutters.
+ * Uses --gutter-* tokens (page margins), not --spacing-* (gaps / media).
+ */
 @utility gutter-x-sm {
-  @apply px-4;
+  padding-inline: var(--gutter-sm);
 }
 
 @utility gutter-x-md {
-  @apply px-8;
+  padding-inline: var(--gutter-md);
 }
 
 @utility gutter-x-lg {
-  @apply px-16;
+  padding-inline: var(--gutter-lg);
+}
+
+@utility gutter-x-xl {
+  padding-inline: var(--gutter-xl);
 }
 
 /* Vertical section rhythm */
@@ -42,11 +49,19 @@
 }
 
 @utility heading-lg {
-  @apply text-2xl font-bold leading-tight tracking-tight;
+  @apply text-2xl font-semibold leading-tight tracking-tight;
 }
 
 @utility heading-xl {
-  @apply text-3xl font-bold leading-tight tracking-tight;
+  @apply text-3xl font-semibold leading-tight tracking-tight;
+}
+
+@utility heading-2xl {
+  @apply text-4xl font-semibold leading-none tracking-tight;
+}
+
+@utility heading-display {
+  @apply text-5xl font-bold leading-none tracking-tight;
 }
 
 /* Shared focus ring for interactive controls */
@@ -54,9 +69,9 @@
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
 }
 
-/* Button base + tone + density */
+/* Button base + tone + density (pill shape) */
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-md font-medium transition-colors;
+  @apply inline-flex items-center justify-center rounded-full font-semibold transition-colors;
 }
 
 @utility btn-primary {
@@ -64,7 +79,7 @@
 }
 
 @utility btn-secondary {
-  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring;
+  @apply border border-foreground bg-transparent text-foreground hover:bg-muted focus-visible:ring-ring;
 }
 
 @utility btn-ghost {
@@ -72,15 +87,19 @@
 }
 
 @utility btn-sm {
-  @apply h-8 gap-1 px-3 text-sm;
+  @apply h-12 gap-3 px-5 text-base;
 }
 
 @utility btn-md {
-  @apply h-9 gap-2 px-4 text-sm;
+  @apply h-12 gap-3 px-5 text-base;
 }
 
 @utility btn-lg {
-  @apply h-10 gap-2 px-6 text-base;
+  @apply h-16 gap-3 px-12 text-lg;
+}
+
+@utility btn-icon {
+  @apply size-12 shrink-0 p-0;
 }
 
 /* Inline text link */
