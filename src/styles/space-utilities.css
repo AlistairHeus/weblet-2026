@@ -1,0 +1,429 @@
+/*
+ * GENERATED FILE — do not hand-edit.
+ *
+ * Source: scripts/fluid-token-scale.json → space
+ * Regenerate: pnpm tokens:generate
+ *
+ * Closed directional space steps (gap-md, py-md, mx-lg, …).
+ * Prefer these over numeric Tailwind spacing (gap-8, py-16).
+ */
+
+@utility gap-xs {
+  gap: var(--spacing-2);
+}
+
+@utility p-xs {
+  padding: var(--spacing-2);
+}
+
+@utility px-xs {
+  padding-inline: var(--spacing-2);
+}
+
+@utility py-xs {
+  padding-block: var(--spacing-2);
+}
+
+@utility pt-xs {
+  padding-top: var(--spacing-2);
+}
+
+@utility pb-xs {
+  padding-bottom: var(--spacing-2);
+}
+
+@utility pl-xs {
+  padding-left: var(--spacing-2);
+}
+
+@utility pr-xs {
+  padding-right: var(--spacing-2);
+}
+
+@utility m-xs {
+  margin: var(--spacing-2);
+}
+
+@utility mx-xs {
+  margin-inline: var(--spacing-2);
+}
+
+@utility my-xs {
+  margin-block: var(--spacing-2);
+}
+
+@utility mt-xs {
+  margin-top: var(--spacing-2);
+}
+
+@utility mb-xs {
+  margin-bottom: var(--spacing-2);
+}
+
+@utility ml-xs {
+  margin-left: var(--spacing-2);
+}
+
+@utility mr-xs {
+  margin-right: var(--spacing-2);
+}
+
+@utility gap-sm {
+  gap: var(--spacing-4);
+}
+
+@utility p-sm {
+  padding: var(--spacing-4);
+}
+
+@utility px-sm {
+  padding-inline: var(--spacing-4);
+}
+
+@utility py-sm {
+  padding-block: var(--spacing-4);
+}
+
+@utility pt-sm {
+  padding-top: var(--spacing-4);
+}
+
+@utility pb-sm {
+  padding-bottom: var(--spacing-4);
+}
+
+@utility pl-sm {
+  padding-left: var(--spacing-4);
+}
+
+@utility pr-sm {
+  padding-right: var(--spacing-4);
+}
+
+@utility m-sm {
+  margin: var(--spacing-4);
+}
+
+@utility mx-sm {
+  margin-inline: var(--spacing-4);
+}
+
+@utility my-sm {
+  margin-block: var(--spacing-4);
+}
+
+@utility mt-sm {
+  margin-top: var(--spacing-4);
+}
+
+@utility mb-sm {
+  margin-bottom: var(--spacing-4);
+}
+
+@utility ml-sm {
+  margin-left: var(--spacing-4);
+}
+
+@utility mr-sm {
+  margin-right: var(--spacing-4);
+}
+
+@utility gap-md {
+  gap: var(--spacing-6);
+}
+
+@utility p-md {
+  padding: var(--spacing-6);
+}
+
+@utility px-md {
+  padding-inline: var(--spacing-6);
+}
+
+@utility py-md {
+  padding-block: var(--spacing-6);
+}
+
+@utility pt-md {
+  padding-top: var(--spacing-6);
+}
+
+@utility pb-md {
+  padding-bottom: var(--spacing-6);
+}
+
+@utility pl-md {
+  padding-left: var(--spacing-6);
+}
+
+@utility pr-md {
+  padding-right: var(--spacing-6);
+}
+
+@utility m-md {
+  margin: var(--spacing-6);
+}
+
+@utility mx-md {
+  margin-inline: var(--spacing-6);
+}
+
+@utility my-md {
+  margin-block: var(--spacing-6);
+}
+
+@utility mt-md {
+  margin-top: var(--spacing-6);
+}
+
+@utility mb-md {
+  margin-bottom: var(--spacing-6);
+}
+
+@utility ml-md {
+  margin-left: var(--spacing-6);
+}
+
+@utility mr-md {
+  margin-right: var(--spacing-6);
+}
+
+@utility gap-lg {
+  gap: var(--spacing-8);
+}
+
+@utility p-lg {
+  padding: var(--spacing-8);
+}
+
+@utility px-lg {
+  padding-inline: var(--spacing-8);
+}
+
+@utility py-lg {
+  padding-block: var(--spacing-8);
+}
+
+@utility pt-lg {
+  padding-top: var(--spacing-8);
+}
+
+@utility pb-lg {
+  padding-bottom: var(--spacing-8);
+}
+
+@utility pl-lg {
+  padding-left: var(--spacing-8);
+}
+
+@utility pr-lg {
+  padding-right: var(--spacing-8);
+}
+
+@utility m-lg {
+  margin: var(--spacing-8);
+}
+
+@utility mx-lg {
+  margin-inline: var(--spacing-8);
+}
+
+@utility my-lg {
+  margin-block: var(--spacing-8);
+}
+
+@utility mt-lg {
+  margin-top: var(--spacing-8);
+}
+
+@utility mb-lg {
+  margin-bottom: var(--spacing-8);
+}
+
+@utility ml-lg {
+  margin-left: var(--spacing-8);
+}
+
+@utility mr-lg {
+  margin-right: var(--spacing-8);
+}
+
+@utility gap-xl {
+  gap: var(--spacing-10);
+}
+
+@utility p-xl {
+  padding: var(--spacing-10);
+}
+
+@utility px-xl {
+  padding-inline: var(--spacing-10);
+}
+
+@utility py-xl {
+  padding-block: var(--spacing-10);
+}
+
+@utility pt-xl {
+  padding-top: var(--spacing-10);
+}
+
+@utility pb-xl {
+  padding-bottom: var(--spacing-10);
+}
+
+@utility pl-xl {
+  padding-left: var(--spacing-10);
+}
+
+@utility pr-xl {
+  padding-right: var(--spacing-10);
+}
+
+@utility m-xl {
+  margin: var(--spacing-10);
+}
+
+@utility mx-xl {
+  margin-inline: var(--spacing-10);
+}
+
+@utility my-xl {
+  margin-block: var(--spacing-10);
+}
+
+@utility mt-xl {
+  margin-top: var(--spacing-10);
+}
+
+@utility mb-xl {
+  margin-bottom: var(--spacing-10);
+}
+
+@utility ml-xl {
+  margin-left: var(--spacing-10);
+}
+
+@utility mr-xl {
+  margin-right: var(--spacing-10);
+}
+
+@utility gap-2xl {
+  gap: var(--spacing-12);
+}
+
+@utility p-2xl {
+  padding: var(--spacing-12);
+}
+
+@utility px-2xl {
+  padding-inline: var(--spacing-12);
+}
+
+@utility py-2xl {
+  padding-block: var(--spacing-12);
+}
+
+@utility pt-2xl {
+  padding-top: var(--spacing-12);
+}
+
+@utility pb-2xl {
+  padding-bottom: var(--spacing-12);
+}
+
+@utility pl-2xl {
+  padding-left: var(--spacing-12);
+}
+
+@utility pr-2xl {
+  padding-right: var(--spacing-12);
+}
+
+@utility m-2xl {
+  margin: var(--spacing-12);
+}
+
+@utility mx-2xl {
+  margin-inline: var(--spacing-12);
+}
+
+@utility my-2xl {
+  margin-block: var(--spacing-12);
+}
+
+@utility mt-2xl {
+  margin-top: var(--spacing-12);
+}
+
+@utility mb-2xl {
+  margin-bottom: var(--spacing-12);
+}
+
+@utility ml-2xl {
+  margin-left: var(--spacing-12);
+}
+
+@utility mr-2xl {
+  margin-right: var(--spacing-12);
+}
+
+@utility gap-3xl {
+  gap: var(--spacing-16);
+}
+
+@utility p-3xl {
+  padding: var(--spacing-16);
+}
+
+@utility px-3xl {
+  padding-inline: var(--spacing-16);
+}
+
+@utility py-3xl {
+  padding-block: var(--spacing-16);
+}
+
+@utility pt-3xl {
+  padding-top: var(--spacing-16);
+}
+
+@utility pb-3xl {
+  padding-bottom: var(--spacing-16);
+}
+
+@utility pl-3xl {
+  padding-left: var(--spacing-16);
+}
+
+@utility pr-3xl {
+  padding-right: var(--spacing-16);
+}
+
+@utility m-3xl {
+  margin: var(--spacing-16);
+}
+
+@utility mx-3xl {
+  margin-inline: var(--spacing-16);
+}
+
+@utility my-3xl {
+  margin-block: var(--spacing-16);
+}
+
+@utility mt-3xl {
+  margin-top: var(--spacing-16);
+}
+
+@utility mb-3xl {
+  margin-bottom: var(--spacing-16);
+}
+
+@utility ml-3xl {
+  margin-left: var(--spacing-16);
+}
+
+@utility mr-3xl {
+  margin-right: var(--spacing-16);
+}

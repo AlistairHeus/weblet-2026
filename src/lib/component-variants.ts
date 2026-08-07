@@ -1,7 +1,8 @@
 /**
  * Closed visual variant maps for the Astro component kit.
  *
- * Values are semantic `@utility` bundles from `src/styles/utilities.css`.
+ * Values are semantic `@utility` bundles from `src/styles/utilities.css`
+ * and closed space steps from `src/styles/space-utilities.css`.
  * Do not add arbitrary Tailwind values or ad-hoc utility stacks here.
  */
 
@@ -28,6 +29,15 @@ export const headingSizeClass = {
 	xl: 'heading-xl',
 	'2xl': 'heading-2xl',
 	display: 'heading-display',
+} as const;
+
+/** Closed body/eyebrow/lede text roles. */
+export const textRoleClass = {
+	eyebrow: 'type-eyebrow',
+	title: 'type-title',
+	meta: 'type-meta',
+	lede: 'type-lede',
+	body: 'type-body',
 } as const;
 
 /** Button visual tones. */
@@ -62,6 +72,9 @@ export type SectionSize = keyof typeof sectionSizeClass;
 
 /** Heading size prop values. */
 export type HeadingSize = keyof typeof headingSizeClass;
+
+/** Text role prop values. */
+export type TextRole = keyof typeof textRoleClass;
 
 /** Button variant prop values. */
 export type ButtonVariant = keyof typeof buttonVariantClass;

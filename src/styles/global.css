@@ -4,6 +4,7 @@
 @import "@fontsource/inter-tight/600.css";
 @import "@fontsource/inter-tight/700.css";
 @import "./tokens.css";
+@import "./space-utilities.css";
 @import "./utilities.css";
 
 @custom-variant dark (&:is(.dark *));

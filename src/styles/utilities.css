@@ -3,7 +3,7 @@
  *
  * Prefer these over ad-hoc stacks (e.g. heading-xl instead of
  * text-3xl font-bold leading-tight tracking-tight).
- * Values come from the fluid theme in tokens.css.
+ * Closed space steps (gap-md, py-md) live in space-utilities.css.
  */
 
 /*
@@ -26,42 +26,78 @@
   padding-inline: var(--gutter-xl);
 }
 
-/* Vertical section rhythm */
+/* Vertical section rhythm → closed py steps */
 @utility section-y-sm {
-  @apply py-8;
+  @apply py-lg;
 }
 
 @utility section-y-md {
-  @apply py-12;
+  @apply py-2xl;
 }
 
 @utility section-y-lg {
-  @apply py-16;
+  @apply py-3xl;
+}
+
+/* Prose measure (line length). Pair with type-* roles, not whole-page shells. */
+@utility measure-sm {
+  max-width: var(--measure-sm);
+}
+
+@utility measure-md {
+  max-width: var(--measure-md);
+}
+
+@utility measure-lg {
+  max-width: var(--measure-lg);
 }
 
 /* Display headings (visual size, independent of h1–h4) */
 @utility heading-sm {
-  @apply text-lg font-semibold leading-tight tracking-tight;
+  @apply text-lg font-semibold leading-tight tracking-tight text-balance;
 }
 
 @utility heading-md {
-  @apply text-xl font-semibold leading-tight tracking-tight;
+  @apply text-xl font-semibold leading-tight tracking-tight text-balance;
 }
 
 @utility heading-lg {
-  @apply text-2xl font-semibold leading-tight tracking-tight;
+  @apply text-2xl font-semibold leading-tight tracking-tight text-balance;
 }
 
 @utility heading-xl {
-  @apply text-3xl font-semibold leading-tight tracking-tight;
+  @apply text-3xl font-semibold leading-tight tracking-tight text-balance;
 }
 
 @utility heading-2xl {
-  @apply text-4xl font-semibold leading-none tracking-tight;
+  @apply text-4xl font-semibold leading-none tracking-tight text-balance;
 }
 
 @utility heading-display {
-  @apply text-5xl font-bold leading-none tracking-tight;
+  @apply text-5xl font-bold leading-none tracking-tight text-balance;
+}
+
+/* Closed text roles (size + leading + wrap + measure where needed) */
+@utility type-eyebrow {
+  @apply text-xl font-medium tracking-wide;
+}
+
+@utility type-title {
+  @apply text-lg font-semibold tracking-wide;
+}
+
+@utility type-meta {
+  @apply text-base text-muted-foreground;
+}
+
+@utility type-lede {
+  max-width: var(--measure-md);
+  @apply text-lg leading-relaxed text-pretty text-subtle;
+}
+
+@utility type-body {
+  max-width: var(--measure-md);
+  @apply text-base leading-relaxed text-pretty text-subtle;
 }
 
 /* Shared focus ring for interactive controls */
@@ -87,15 +123,15 @@
 }
 
 @utility btn-sm {
-  @apply h-12 gap-3 px-5 text-base;
+  @apply h-12 gap-xs px-sm text-base;
 }
 
 @utility btn-md {
-  @apply h-12 gap-3 px-5 text-base;
+  @apply h-12 gap-xs px-sm text-base;
 }
 
 @utility btn-lg {
-  @apply h-16 gap-3 px-12 text-lg;
+  @apply h-16 gap-xs px-2xl text-lg;
 }
 
 @utility btn-icon {
