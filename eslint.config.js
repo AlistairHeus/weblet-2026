@@ -16,7 +16,14 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
  */
 export default [
 	{
-		ignores: ['dist/**', '.astro/**', 'node_modules/**'],
+		ignores: [
+			'dist/**',
+			'.astro/**',
+			'node_modules/**',
+			'test-results/**',
+			'playwright-report/**',
+			'blob-report/**',
+		],
 	},
 	js.configs.recommended,
 	...tseslint.configs.recommended,

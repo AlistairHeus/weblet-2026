@@ -23,6 +23,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
+    "test:e2e": "playwright test",
     "tokens:generate": "node scripts/generate-fluid-tokens.mjs",
     "astro": "astro"
   },
@@ -35,6 +36,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.1.2",
     "eslint": "^10.8.0",
     "eslint-plugin-astro": "^3.1.0",
     "eslint-plugin-tailwindcss": "^4.2.0",
