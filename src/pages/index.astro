@@ -1,38 +1,200 @@
 ---
+/**
+ * Kartik personal portfolio home.
+ */
 import Layout from '@/layouts/main.astro';
 import Button from '@/components/Button.astro';
 import Heading from '@/components/Heading.astro';
 import Section from '@/components/Section.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
 import TextLink from '@/components/TextLink.astro';
+import ArrowRight from '@/components/icons/ArrowRight.astro';
+import ArrowUpRight from '@/components/icons/ArrowUpRight.astro';
+
+const works = [
+	{ title: 'Sportly', category: 'Mobile App Design' },
+	{ title: 'Payrole', category: 'Website Design' },
+	{ title: 'Wepay', category: 'Mobile App Design' },
+	{ title: 'Estatery', category: 'Website Design' },
+] as const;
+
+const awards = [
+	{ title: 'Honorable Mention', meta: '2022 - AWWARDS' },
+	{ title: 'Site of The Day', meta: '2022 - CSS Winners' },
+	{ title: 'Best UI Design', meta: '2022 - CSS Design Awards' },
+	{ title: 'Site of The Day', meta: '2022 - AWWARDS' },
+] as const;
+
+const insights = [
+	{
+		title: "Mastering the Art of Color Theory: A Visual Designer's Guide",
+		excerpt:
+			'Dive into the fascinating world of color theory and learn how to create captivating visual designs by understanding the principles of color harmonies, psychology, and combinations.',
+	},
+	{
+		title:
+			'Designing for User Experience: Creating Intuitive and Engaging Interfaces',
+		excerpt:
+			'Explore the realm of user experience (UX) design and discover how to craft interfaces that are not only aesthetically pleasing but also intuitive and engaging for users.',
+	},
+	{
+		title:
+			'The Power of Typography in Visual Design: Enhancing Communication and Impact',
+		excerpt:
+			'Uncover the significance of typography in visual design and learn how to leverage its power to effectively communicate messages and evoke emotions.',
+	},
+] as const;
+
 ---
 
-<Layout>
-	<Section size="lg" gutter="md" as="main">
-		<div class="grid min-h-screen place-content-center gap-6">
-			<p class="text-sm font-medium tracking-wide text-muted-foreground">
-				weblet-2026
-			</p>
-			<Heading level={1} size="xl">
-				Fluid tokens, closed components
-			</Heading>
-			<p class="text-lg leading-relaxed text-muted-foreground">
-				Full-bleed gutters and type scale from phone to 4K. Prefer kit
-				props like <code class="text-foreground">size</code> and
-				<code class="text-foreground">variant</code> over ad-hoc utility
-				stacks. See the
-				<TextLink href="https://github.com/AlistairHeus/weblet-2026">
-					repository
-				</TextLink>
-				for contributing rules.
-			</p>
-			<div class="flex flex-wrap items-center gap-3">
-				<Button href="#get-started" variant="primary" size="md">
-					Get started
-				</Button>
-				<Button href="https://astro.build" variant="ghost" size="md">
-					Astro docs
-				</Button>
+<Layout title="Kartik — Visual Designer">
+	<SiteHeader />
+
+	<main>
+		<Section size="lg" gutter="xl" id="hero">
+			<div class="flex flex-col gap-12">
+				<div class="flex flex-col gap-4">
+					<p class="text-xl font-medium tracking-wide">
+						Hello! I'm Kartik.
+					</p>
+					<Heading level={1} size="display">
+						Designing digital product with emphasis on{' '}
+						<span class="text-soft">visual design</span>
+					</Heading>
+				</div>
+				<div class="flex flex-wrap items-end justify-between gap-8">
+					<Button href="#contact" variant="primary" size="lg">
+						Let's Talk
+						<ArrowRight />
+					</Button>
+					<p class="min-w-64 grow text-lg leading-relaxed text-subtle">
+						A multidisciplinary designer harnessing the power of design to
+						achieve online goals.
+					</p>
+				</div>
 			</div>
-		</div>
-	</Section>
+		</Section>
+
+		<Section size="lg" gutter="xl" as="section" id="works">
+			<div class="flex flex-col gap-10">
+				<div class="flex flex-wrap items-center justify-between gap-6">
+					<Heading level={2} size="xl">Selected works</Heading>
+					<Button href="#works" variant="secondary" size="md">
+						View All Works
+						<ArrowRight />
+					</Button>
+				</div>
+				<ul class="flex flex-col gap-10">
+					{
+						works.map((work) => (
+							<li class="flex flex-col gap-6">
+								<div
+									class="h-64 w-full rounded-3xl bg-muted"
+									aria-hidden="true"
+								/>
+								<div class="flex items-start justify-between gap-4">
+									<div class="flex flex-col gap-2">
+										<p class="text-lg font-semibold tracking-wide">
+											{work.title}
+										</p>
+										<p class="text-base text-muted-foreground">
+											{work.category}
+										</p>
+									</div>
+									<Button
+										href={`#${work.title.toLowerCase()}`}
+										variant="secondary"
+										size="icon"
+										aria-label={`Open ${work.title} project`}
+									>
+										<ArrowRight />
+									</Button>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</Section>
+
+		<Section size="lg" gutter="xl" as="section" id="awards">
+			<div class="flex flex-wrap items-start gap-10">
+				<Heading level={2} size="xl">Awards & Recognition</Heading>
+				<ul class="flex min-w-64 flex-1 flex-col gap-6">
+					{
+						awards.map((award) => (
+							<li class="flex items-center justify-between gap-4 border-b border-border pb-6">
+								<div class="flex flex-col gap-2">
+									<p class="text-lg font-semibold tracking-wide">
+										{award.title}
+									</p>
+									<p class="text-base text-subtle">{award.meta}</p>
+								</div>
+								<a
+									href="#awards"
+									class="btn btn-icon bg-muted text-foreground focus-ring"
+									aria-label={`${award.title} details`}
+								>
+									<ArrowUpRight />
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</Section>
+
+		<Section size="lg" gutter="xl" as="section" id="insights">
+			<div class="flex flex-col gap-10">
+				<div class="flex flex-wrap items-center justify-between gap-6">
+					<Heading level={2} size="xl">Insights</Heading>
+					<Button href="#insights" variant="secondary" size="md">
+						View All Insights
+						<ArrowRight />
+					</Button>
+				</div>
+				<ul class="flex flex-wrap gap-8">
+					{
+						insights.map((insight) => (
+							<li class="flex min-w-64 flex-1 flex-col gap-6">
+								<div
+									class="h-80 w-full rounded-3xl bg-muted"
+									aria-hidden="true"
+								/>
+								<div class="flex flex-col gap-2">
+									<p class="text-lg font-semibold tracking-wide">
+										{insight.title}
+									</p>
+									<p class="text-base leading-relaxed text-subtle">
+										{insight.excerpt}
+									</p>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</Section>
+
+		<Section size="lg" gutter="xl" as="section" id="contact">
+			<div
+				class="flex flex-col items-center gap-16 border-t border-border pt-16 text-center"
+			>
+				<div class="flex flex-col items-center gap-6">
+					<p class="text-xl font-medium tracking-wide">Have an idea?</p>
+					<Heading level={2} size="display">
+						Let's rock <span class="text-soft">with me</span>
+					</Heading>
+				</div>
+				<div class="flex flex-wrap items-center justify-center gap-10 text-sm font-medium uppercase tracking-wide">
+					<TextLink href="#about">About Me</TextLink>
+					<TextLink href="#works">Works</TextLink>
+					<TextLink href="#insights">Insights</TextLink>
+				</div>
+			</div>
+		</Section>
+	</main>
+
+	<SiteFooter />
 </Layout>
