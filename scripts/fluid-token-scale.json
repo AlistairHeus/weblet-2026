@@ -32,6 +32,11 @@
     "lg": { "min": 24, "max": 280 },
     "xl": { "min": 28, "max": 320 }
   },
+  "measure": {
+    "sm": "45ch",
+    "md": "65ch",
+    "lg": "80ch"
+  },
   "text": {
     "xs": { "min": 12, "max": 15 },
     "sm": { "min": 14, "max": 18 },

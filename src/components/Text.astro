@@ -1,0 +1,23 @@
+---
+/**
+ * Closed text role for body copy, ledes, titles, and meta lines.
+ *
+ * Bundles size, leading, tracking, wrap, and measure — prefer over ad-hoc
+ * `text-lg leading-relaxed` stacks in pages.
+ */
+import { cx } from '@/lib/cx';
+import { textRoleClass, type TextRole } from '@/lib/component-variants';
+
+interface Props {
+	/** Typographic role. @default "body" */
+	role?: TextRole;
+	/** Element to render. @default "p" */
+	as?: 'p' | 'span' | 'div';
+}
+
+const { role = 'body', as: Tag = 'p' }: Props = Astro.props;
+---
+
+<Tag class={cx(textRoleClass[role])}>
+	<slot />
+</Tag>

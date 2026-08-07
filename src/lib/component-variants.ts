@@ -20,6 +20,17 @@ export const sectionSizeClass = {
 	lg: 'section-y-lg',
 } as const;
 
+/** Closed flex/grid stack gaps — prefer over raw `gap-*`. */
+export const stackSizeClass = {
+	xs: 'stack-xs',
+	sm: 'stack-sm',
+	md: 'stack-md',
+	lg: 'stack-lg',
+	xl: 'stack-xl',
+	'2xl': 'stack-2xl',
+	'3xl': 'stack-3xl',
+} as const;
+
 /** Display heading sizes (independent of semantic heading level). */
 export const headingSizeClass = {
 	sm: 'heading-sm',
@@ -28,6 +39,15 @@ export const headingSizeClass = {
 	xl: 'heading-xl',
 	'2xl': 'heading-2xl',
 	display: 'heading-display',
+} as const;
+
+/** Closed body/eyebrow/lede text roles. */
+export const textRoleClass = {
+	eyebrow: 'type-eyebrow',
+	title: 'type-title',
+	meta: 'type-meta',
+	lede: 'type-lede',
+	body: 'type-body',
 } as const;
 
 /** Button visual tones. */
@@ -60,8 +80,14 @@ export type GutterSize = keyof typeof gutterSizeClass;
 /** Section size prop values. */
 export type SectionSize = keyof typeof sectionSizeClass;
 
+/** Stack gap prop values. */
+export type StackSize = keyof typeof stackSizeClass;
+
 /** Heading size prop values. */
 export type HeadingSize = keyof typeof headingSizeClass;
+
+/** Text role prop values. */
+export type TextRole = keyof typeof textRoleClass;
 
 /** Button variant prop values. */
 export type ButtonVariant = keyof typeof buttonVariantClass;

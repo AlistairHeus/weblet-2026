@@ -1,0 +1,52 @@
+---
+/**
+ * Closed vertical or horizontal stack using design-system gap steps.
+ *
+ * Prefer this (or `stack-*` utilities) over raw `gap-10` / `gap-16` in pages.
+ */
+import { cx } from '@/lib/cx';
+import {
+	stackSizeClass,
+	type StackSize,
+} from '@/lib/component-variants';
+
+interface Props {
+	/** Gap step from the closed stack scale. @default "md" */
+	size?: StackSize;
+	/** Flex direction. @default "col" */
+	direction?: 'col' | 'row';
+	/** Cross-axis alignment. @default "stretch" */
+	align?: 'start' | 'center' | 'end' | 'stretch';
+	/** Allow wrapping when direction is row. */
+	wrap?: boolean;
+	/** Element to render. @default "div" */
+	as?: 'div' | 'ul' | 'ol' | 'nav' | 'section' | 'header' | 'footer';
+}
+
+const alignClass = {
+	start: 'items-start',
+	center: 'items-center',
+	end: 'items-end',
+	stretch: 'items-stretch',
+} as const;
+
+const {
+	size = 'md',
+	direction = 'col',
+	align = 'stretch',
+	wrap = false,
+	as: Tag = 'div',
+}: Props = Astro.props;
+---
+
+<Tag
+	class={cx(
+		'flex',
+		direction === 'col' ? 'flex-col' : 'flex-row',
+		alignClass[align],
+		wrap && 'flex-wrap',
+		stackSizeClass[size],
+	)}
+>
+	<slot />
+</Tag>

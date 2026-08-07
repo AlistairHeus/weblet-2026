@@ -21,6 +21,7 @@ const outputPath = join(__dirname, "..", "src", "styles", "tokens.css");
  *   viewport: { min: number, max: number },
  *   spacing: Record<string, SizeRange>,
  *   gutter: Record<string, SizeRange>,
+ *   measure: Record<string, string>,
  *   text: Record<string, SizeRange>,
  *   leading: Record<string, number>,
  *   tracking: Record<string, string>,
@@ -87,6 +88,10 @@ const gutterLines = Object.entries(scale.gutter ?? {}).map(([step, range]) =>
   ),
 );
 
+const measureLines = Object.entries(scale.measure ?? {}).map(([step, value]) =>
+  themeLine(`measure-${step}`, value, 2),
+);
+
 const textLines = Object.entries(scale.text).map(([step, range]) =>
   themeLine(
     `text-${step}`,
@@ -123,6 +128,9 @@ ${spacingLines.join("\n")}
 
   /* Page-margin gutters (separate from spacing — large spacing steps are for media). */
 ${gutterLines.join("\n")}
+
+  /* Line-length measure for prose (ch), not page shells. */
+${measureLines.join("\n")}
 
   /* Replace default type sizes with a fluid type scale. */
   --text-*: initial;

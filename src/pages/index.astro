@@ -8,6 +8,8 @@ import Heading from '@/components/Heading.astro';
 import Section from '@/components/Section.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
+import Stack from '@/components/Stack.astro';
+import Text from '@/components/Text.astro';
 import TextLink from '@/components/TextLink.astro';
 import ArrowRight from '@/components/icons/ArrowRight.astro';
 import ArrowUpRight from '@/components/icons/ArrowUpRight.astro';
@@ -45,7 +47,6 @@ const insights = [
 			'Uncover the significance of typography in visual design and learn how to leverage its power to effectively communicate messages and evoke emotions.',
 	},
 ] as const;
-
 ---
 
 <Layout title="Kartik — Visual Designer">
@@ -53,55 +54,51 @@ const insights = [
 
 	<main>
 		<Section size="lg" gutter="xl" id="hero">
-			<div class="flex flex-col gap-12">
-				<div class="flex flex-col gap-4">
-					<p class="text-xl font-medium tracking-wide">
-						Hello! I'm Kartik.
-					</p>
+			<Stack size="2xl">
+				<Stack size="sm">
+					<Text role="eyebrow">Hello! I'm Kartik.</Text>
 					<Heading level={1} size="display">
 						Designing digital product with emphasis on{' '}
 						<span class="text-soft">visual design</span>
 					</Heading>
-				</div>
-				<div class="flex flex-wrap items-end justify-between gap-8">
+				</Stack>
+				<div class="flex flex-wrap items-end justify-between stack-lg">
 					<Button href="#contact" variant="primary" size="lg">
 						Let's Talk
 						<ArrowRight />
 					</Button>
-					<p class="min-w-64 grow text-lg leading-relaxed text-subtle">
-						A multidisciplinary designer harnessing the power of design to
-						achieve online goals.
-					</p>
+					<div class="min-w-64 grow">
+						<Text role="lede">
+							A multidisciplinary designer harnessing the power of design to
+							achieve online goals.
+						</Text>
+					</div>
 				</div>
-			</div>
+			</Stack>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="works">
-			<div class="flex flex-col gap-10">
-				<div class="flex flex-wrap items-center justify-between gap-6">
+			<Stack size="xl">
+				<div class="flex flex-wrap items-center justify-between stack-md">
 					<Heading level={2} size="xl">Selected works</Heading>
 					<Button href="#works" variant="secondary" size="md">
 						View All Works
 						<ArrowRight />
 					</Button>
 				</div>
-				<ul class="flex flex-col gap-10">
+				<Stack as="ul" size="xl">
 					{
 						works.map((work) => (
-							<li class="flex flex-col gap-6">
+							<li class="flex flex-col stack-md">
 								<div
 									class="h-64 w-full rounded-3xl bg-muted"
 									aria-hidden="true"
 								/>
-								<div class="flex items-start justify-between gap-4">
-									<div class="flex flex-col gap-2">
-										<p class="text-lg font-semibold tracking-wide">
-											{work.title}
-										</p>
-										<p class="text-base text-muted-foreground">
-											{work.category}
-										</p>
-									</div>
+								<div class="flex items-start justify-between stack-sm">
+									<Stack size="xs">
+										<Text role="title">{work.title}</Text>
+										<Text role="meta">{work.category}</Text>
+									</Stack>
 									<Button
 										href={`#${work.title.toLowerCase()}`}
 										variant="secondary"
@@ -114,23 +111,21 @@ const insights = [
 							</li>
 						))
 					}
-				</ul>
-			</div>
+				</Stack>
+			</Stack>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="awards">
-			<div class="flex flex-wrap items-start gap-10">
+			<div class="flex flex-wrap items-start stack-xl">
 				<Heading level={2} size="xl">Awards & Recognition</Heading>
-				<ul class="flex min-w-64 flex-1 flex-col gap-6">
+				<ul class="flex min-w-64 flex-1 flex-col stack-md">
 					{
 						awards.map((award) => (
-							<li class="flex items-center justify-between gap-4 border-b border-border pb-6">
-								<div class="flex flex-col gap-2">
-									<p class="text-lg font-semibold tracking-wide">
-										{award.title}
-									</p>
-									<p class="text-base text-subtle">{award.meta}</p>
-								</div>
+							<li class="flex items-center justify-between border-b border-border pb-6 stack-sm">
+								<Stack size="xs">
+									<Text role="title">{award.title}</Text>
+									<Text role="meta">{award.meta}</Text>
+								</Stack>
 								<a
 									href="#awards"
 									class="btn btn-icon bg-muted text-foreground focus-ring"
@@ -146,48 +141,46 @@ const insights = [
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="insights">
-			<div class="flex flex-col gap-10">
-				<div class="flex flex-wrap items-center justify-between gap-6">
+			<Stack size="xl">
+				<div class="flex flex-wrap items-center justify-between stack-md">
 					<Heading level={2} size="xl">Insights</Heading>
 					<Button href="#insights" variant="secondary" size="md">
 						View All Insights
 						<ArrowRight />
 					</Button>
 				</div>
-				<ul class="flex flex-wrap gap-8">
+				<ul class="flex flex-wrap stack-lg">
 					{
 						insights.map((insight) => (
-							<li class="flex min-w-64 flex-1 flex-col gap-6">
+							<li class="flex min-w-64 flex-1 flex-col stack-md">
 								<div
 									class="h-80 w-full rounded-3xl bg-muted"
 									aria-hidden="true"
 								/>
-								<div class="flex flex-col gap-2">
-									<p class="text-lg font-semibold tracking-wide">
-										{insight.title}
-									</p>
-									<p class="text-base leading-relaxed text-subtle">
-										{insight.excerpt}
-									</p>
-								</div>
+								<Stack size="xs">
+									<Text role="title">{insight.title}</Text>
+									<Text role="body">{insight.excerpt}</Text>
+								</Stack>
 							</li>
 						))
 					}
 				</ul>
-			</div>
+			</Stack>
 		</Section>
 
 		<Section size="lg" gutter="xl" as="section" id="contact">
 			<div
-				class="flex flex-col items-center gap-16 border-t border-border pt-16 text-center"
+				class="flex flex-col items-center border-t border-border pt-16 text-center stack-3xl"
 			>
-				<div class="flex flex-col items-center gap-6">
-					<p class="text-xl font-medium tracking-wide">Have an idea?</p>
+				<Stack size="md" align="center">
+					<Text role="eyebrow">Have an idea?</Text>
 					<Heading level={2} size="display">
 						Let's rock <span class="text-soft">with me</span>
 					</Heading>
-				</div>
-				<div class="flex flex-wrap items-center justify-center gap-10 text-sm font-medium uppercase tracking-wide">
+				</Stack>
+				<div
+					class="flex flex-wrap items-center justify-center text-sm font-medium uppercase tracking-wide stack-xl"
+				>
 					<TextLink href="#about">About Me</TextLink>
 					<TextLink href="#works">Works</TextLink>
 					<TextLink href="#insights">Insights</TextLink>

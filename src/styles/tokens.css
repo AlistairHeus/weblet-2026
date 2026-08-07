@@ -38,6 +38,11 @@
   --gutter-lg: clamp(1.5rem, -0.2316rem + 7.388vw, 17.5rem);
   --gutter-xl: clamp(1.75rem, -0.2251rem + 8.427vw, 20rem);
 
+  /* Line-length measure for prose (ch), not page shells. */
+  --measure-sm: 45ch;
+  --measure-md: 65ch;
+  --measure-lg: 80ch;
+
   /* Replace default type sizes with a fluid type scale. */
   --text-*: initial;
   --text-xs: clamp(0.75rem, 0.7297rem + 0.087vw, 0.9375rem);
