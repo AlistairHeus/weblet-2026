@@ -7,7 +7,7 @@
 3. Size and tone go through closed props (`variant`, `size`, `gutter`, `level`). Do not add open `class` overrides for spacing or typography on kit components.
 4. Prefer full-bleed layouts with fluid gutters over `max-w-*` content shells.
 5. After changing `scripts/fluid-token-scale.json`, run `pnpm tokens:generate`. Do not hand-edit `src/styles/tokens.css`.
-6. Before considering work done, run `pnpm check`, `pnpm lint`, and `pnpm build`, and fix every failure.
+6. Before considering work done, run `pnpm check`, `pnpm lint`, and `pnpm build`, and fix every failure. After UI or token changes, also run `pnpm test:e2e` against a fresh build.
 
 ## Development
 

@@ -50,6 +50,24 @@ Reuse these before inventing markup:
 
 Tone and density go through props (`variant`, `size`, `gutter`). Do not open-code spacing/type stacks on kit components.
 
+### End-to-end checks
+
+Playwright covers the production preview (`pnpm build` then `pnpm test:e2e`):
+
+- Home-page smoke (heading, CTAs, main landmark)
+- Fluid token matrix at 375 / 768 / 1024 / 1440 / 1920 / 2560 / 3840 — gutter padding and heading size must grow across the range and plateau above 3840
+
+```sh
+pnpm build
+pnpm test:e2e
+```
+
+First-time local setup also needs Chromium:
+
+```sh
+pnpm exec playwright install chromium
+```
+
 ## Requirements
 
 - Node.js `>=22.12.0`
@@ -67,6 +85,7 @@ pnpm dev
 | `pnpm dev` | Start the local development server |
 | `pnpm check` | Typecheck with `astro check` |
 | `pnpm lint` | ESLint (Tailwind token gates + Astro) |
+| `pnpm test:e2e` | Playwright e2e against production preview |
 | `pnpm tokens:generate` | Regenerate fluid tokens from the scale JSON |
 | `pnpm build` | Build for production |
 | `pnpm preview` | Preview the production build |
